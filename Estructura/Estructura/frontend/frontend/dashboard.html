@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — AcadRoute</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">AcadRoute</div>
+      <div class="sidebar-sub">Ing. Informática · UNIMAYOR</div>
+      <nav>
+        <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+        <a href="calificar.html" class="nav-link">⭐ Calificar materias</a>
+        <a href="semestre.html" class="nav-link">📅 Analizar semestre</a>
+        <a href="estadisticas.html" class="nav-link">📈 Estadísticas</a>
+        <a href="ia.html" class="nav-link">🤖 Recomendaciones IA</a>
+        <a href="index.html" class="nav-link">↩ Inicio</a>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-sm theme-btn" data-theme-toggle>🌓 Modo oscuro</button>
+    </aside>
+    <main class="main-content">
+      <button class="btn btn-secondary btn-sm menu-toggle" type="button" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menú</button>
+      <header class="page-header">
+        <h1>Dashboard</h1>
+        <p>Resumen de evaluaciones, cobertura del pensum y accesos rápidos.</p>
+      </header>
+
+      <div class="grid-4 fade-in" id="stats-row"></div>
+
+      <div class="grid-2" style="margin-top: 1.5rem;">
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Distribución de dificultad</h3>
+          <div class="chart-wrap"><canvas id="chart-dash-dist"></canvas></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Acciones rápidas</h3>
+          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <a href="calificar.html" class="btn btn-primary">Agregar evaluación</a>
+            <a href="semestre.html" class="btn btn-secondary">Simular mi próximo semestre</a>
+            <a href="ia.html" class="btn btn-secondary">Consultar asesor IA</a>
+          </div>
+          <h4 style="margin: 1.25rem 0 0.5rem; font-size: 0.9rem;">Últimas evaluaciones</h4>
+          <div id="recent-reviews"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/seed-data.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/graph-algorithms.js"></script>
+  <script src="js/core/graph-engine.js"></script>
+  <script src="js/core/analytics.js"></script>
+  <script src="js/components/charts.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/dashboard.js"></script>
+</body>
+</html>

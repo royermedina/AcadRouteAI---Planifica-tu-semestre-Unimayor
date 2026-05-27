@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AcadRoute — Ingeniería Informática UNIMAYOR</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="landing">
+  <nav class="landing-nav">
+    <div>
+      <strong style="font-family: var(--font-display); font-size: 1.2rem;">AcadRoute</strong>
+      <span style="color: var(--text-muted); font-size: 0.8rem; margin-left: 0.5rem;">UNIMAYOR</span>
+    </div>
+    <div style="display: flex; gap: 0.75rem; align-items: center;">
+      <button type="button" class="btn btn-ghost btn-sm" data-theme-toggle aria-label="Cambiar tema">🌓 Tema</button>
+      <a href="dashboard.html" class="btn btn-primary">Entrar a la plataforma</a>
+    </div>
+  </nav>
+
+  <section class="hero fade-in">
+    <span class="hero-badge">Colegio Mayor del Cauca · Ingeniería Informática</span>
+    <h1>Planifica tu semestre con datos reales de estudiantes</h1>
+    <p class="lead">
+      Califica materias, visualiza relaciones en un grafo interactivo y recibe recomendaciones de un asesor académico con IA — todo local, pensado para quien trabaja y necesita equilibrar su carga.
+    </p>
+    <div class="hero-actions">
+      <a href="calificar.html" class="btn btn-primary">Calificar materias</a>
+      <a href="semestre.html" class="btn btn-secondary">¿Cómo quedará mi semestre?</a>
+    </div>
+  </section>
+
+  <section class="features">
+    <article class="card">
+      </div>
+      <h3>Evaluaciones estudiantiles</h3>
+      <p>Dificultad, tareas, proyectos, estrés y consejos guardados en tu navegador.</p>
+    </article>
+    <article class="card">
+      </div>
+      <h3>Grafo académico real</h3>
+      <p>BFS, DFS, Dijkstra y pesos dinámicos entre combinaciones de materias.</p>
+    </article>
+    <article class="card">
+      </div>
+      <h3>Asesoría con Groq</h3>
+      <p>IA especializada que analiza tu selección y advierte riesgos personalizados.</p>
+    </article>
+    <article class="card">
+      </div>
+      <h3>Pensum 2021 oficial</h3>
+      <p>Materias del PEP de Ingeniería Informática organizadas por semestre.</p>
+    </article>
+  </section>
+
+  <footer class="footer-landing">
+    Prototipo universitario · Sin base de datos · LocalStorage + Flask + Groq API
+  </footer>
+
+  <script src="js/core/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

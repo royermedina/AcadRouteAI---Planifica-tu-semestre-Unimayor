@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calificar materias — AcadRoute</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">AcadRoute</div>
+      <div class="sidebar-sub">Ing. Informática · UNIMAYOR</div>
+      <nav>
+        <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+        <a href="calificar.html" class="nav-link">⭐ Calificar materias</a>
+        <a href="semestre.html" class="nav-link">📅 Analizar semestre</a>
+        <a href="estadisticas.html" class="nav-link">📈 Estadísticas</a>
+        <a href="ia.html" class="nav-link">🤖 Recomendaciones IA</a>
+        <a href="index.html" class="nav-link">↩ Inicio</a>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-sm theme-btn" data-theme-toggle>🌓 Modo oscuro</button>
+    </aside>
+    <main class="main-content">
+      <header class="page-header">
+        <h1>Calificar materias</h1>
+        <p>Comparte tu experiencia para ayudar a futuros estudiantes. Los datos se guardan en LocalStorage.</p>
+      </header>
+
+      <div class="grid-2">
+        <div class="card">
+          <form id="review-form">
+            <div class="form-group">
+              <label for="subject-select">Materia</label>
+              <select id="subject-select" required></select>
+            </div>
+            <div class="form-group">
+              <label>Dificultad general (1–5)</label>
+              <input type="range" id="difficulty" min="1" max="5" value="3" />
+              <span class="range-value" id="difficulty-val">3</span>
+            </div>
+            <div class="form-group">
+              <label>Cantidad de tareas (1–5)</label>
+              <input type="range" id="tasks" min="1" max="5" value="3" />
+              <span class="range-value" id="tasks-val">3</span>
+            </div>
+            <div class="form-group">
+              <label>Complejidad de proyectos (1–5)</label>
+              <input type="range" id="projects" min="1" max="5" value="3" />
+              <span class="range-value" id="projects-val">3</span>
+            </div>
+            <div class="form-group">
+              <label>Tiempo semanal (horas)</label>
+              <input type="number" id="weeklyHours" min="1" max="30" value="8" />
+            </div>
+            <div class="form-group">
+              <label>Nivel de estrés (1–5)</label>
+              <input type="range" id="stress" min="1" max="5" value="3" />
+              <span class="range-value" id="stress-val">3</span>
+            </div>
+            <div class="form-group">
+              <label>Exigencia del docente (1–5)</label>
+              <input type="range" id="teacherDemand" min="1" max="5" value="3" />
+              <span class="range-value" id="teacher-val">3</span>
+            </div>
+            <div class="form-group">
+              <label>Teórica ↔ Práctica (% teórica)</label>
+              <input type="range" id="theoryPractice" min="0" max="100" value="50" />
+              <span class="range-value" id="theory-val">50%</span>
+            </div>
+            <div class="form-group">
+              <label>Comentarios</label>
+              <textarea id="comments" placeholder="¿Qué te pareció la materia?"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Consejos</label>
+              <textarea id="tips" placeholder="Tips para aprobar"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Recomendaciones de combinación</label>
+              <textarea id="recommendations" placeholder="¿Con qué materias no conviene llevarla?"></textarea>
+            </div>
+            <p id="auto-diff" style="margin-bottom: 1rem; font-weight: 600; color: var(--primary);"></p>
+            <button type="submit" class="btn btn-primary">Guardar evaluación</button>
+          </form>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Evaluaciones registradas</h3>
+          <div id="reviews-list"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/seed-data.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/graph-engine.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/calificar.js"></script>
+</body>
+</html>

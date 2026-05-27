@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analizar semestre — AcadRoute</title>
+  <link rel="stylesheet" href="css/main.css" />
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.28.1/cytoscape.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">AcadRoute</div>
+      <div class="sidebar-sub">Ing. Informática · UNIMAYOR</div>
+      <nav>
+        <a href="dashboard.html" class="nav-link">🏠 Dashboard</a>
+        <a href="calificar.html" class="nav-link">⭐ Calificar materias</a>
+        <a href="semestre.html" class="nav-link">📅 Analizar semestre</a>
+        <a href="estadisticas.html" class="nav-link">📈 Estadísticas</a>
+        <a href="ia.html" class="nav-link">🤖 Recomendaciones IA</a>
+        <a href="index.html" class="nav-link">↩ Inicio</a>
+      </nav>
+      <button type="button" class="btn btn-ghost btn-sm theme-btn" data-theme-toggle>🌓 Modo oscuro</button>
+    </aside>
+    <main class="main-content">
+
+
+      <div class="card" style="margin-bottom: 1.5rem;">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+          <select id="filter-semester">
+            <option value="">Todos los semestres</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-sm" id="preset-heavy">Preset: Semestre pesado (demo)</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="preset-light">Preset: Semestre ligero</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-analyze">Analizar</button>
+          <a href="ia.html" class="btn btn-ghost btn-sm" id="link-ia">Ir a IA →</a>
+        </div>
+        <div class="subject-list" id="subject-chips"></div>
+      </div>
+
+      <div class="grid-4 fade-in" id="metrics-row" style="margin-bottom: 1.5rem;"></div>
+
+      <div id="alerts-box"></div>
+      <div class="card" style="margin-top: 1.5rem;">
+        <h3 style="margin-bottom: 0.75rem;">Algoritmos aplicados</h3>
+        <pre id="algo-output" style="font-size: 0.8rem; overflow: auto; color: var(--text-muted); background: var(--bg-muted); padding: 1rem; border-radius: var(--radius);"></pre>
+      </div>
+    </main>
+  </div>
+
+  <script src="data/curriculum.js"></script>
+  <script src="data/seed-data.js"></script>
+  <script src="js/core/storage.js"></script>
+  <script src="js/core/graph-algorithms.js"></script>
+  <script src="js/core/graph-engine.js"></script>
+  <script src="js/components/cytoscape-graph.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/pages/semestre.js"></script>
+</body>
+</html>
